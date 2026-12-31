@@ -17,7 +17,7 @@ The first startup builds the Rails image, prepares SQLite, and loads the sample 
 
 ## Local development
 
-Requires Ruby 3.4.11 and SQLite:
+Requires Ruby 3.4.13 and SQLite:
 
 ```sh
 bundle install
