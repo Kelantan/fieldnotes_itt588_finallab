@@ -1,0 +1,86 @@
+<main class="page-shell" data-controller="search" data-search-documents-url-value="<%= documents_path(format: :json) %>">
+  <header class="topbar">
+    <a class="brand" href="<%= root_path %>" aria-label="Fieldnotes home">
+      <span class="brand-mark" aria-hidden="true">f.</span>
+      <span>fieldnotes<span class="brand-period">.</span></span>
+    </a>
+    <div class="topbar-meta"><span class="status-dot"></span> A small, open web index</div>
+  </header>
+
+  <% if notice.present? %>
+    <p class="flash-notice" role="status"><%= notice %></p>
+  <% end %>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="eyebrow"><span class="eyebrow-line"></span> WEB INFORMATION RETRIEVAL</div>
+    <h1 id="page-title">Find the signal<br>in the <em>web.</em></h1>
+    <p class="hero-copy">A focused search across thoughtful pages. No noise, just useful things worth finding.</p>
+
+    <form class="search-form" role="search" data-action="submit->search#submit">
+      <label class="sr-only" for="site-search">Search indexed pages</label>
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="site-search" type="search" placeholder="Try “urban gardens” or “design systems”" autocomplete="off" data-search-target="input" data-action="input->search#search">
+      <button class="search-submit" type="submit" aria-label="Search"><span aria-hidden="true">↵</span></button>
+    </form>
+
+    <div class="suggestions" aria-label="Suggested searches">
+      <span>TRY</span>
+      <button type="button" data-action="search#suggest" data-query="climate">climate</button>
+      <button type="button" data-action="search#suggest" data-query="design">design</button>
+      <button type="button" data-action="search#suggest" data-query="open source">open source</button>
+    </div>
+  </section>
+
+  <section class="results-section" aria-live="polite">
+    <div class="results-heading">
+      <div>
+        <p class="section-kicker">THE INDEX</p>
+        <h2 data-search-target="heading">A few good places to start</h2>
+      </div>
+      <span class="result-count" data-search-target="count"><span class="count-dot"></span> Loading index…</span>
+    </div>
+    <div class="results-grid" data-search-target="results">
+      <div class="loading-card">Gathering pages from the index<span class="loading-dots">...</span></div>
+    </div>
+    <p class="empty-state" data-search-target="empty" hidden>No pages matched that search. Try another phrase or add a page to the index.</p>
+  </section>
+
+  <section class="add-section" aria-labelledby="add-title">
+    <div class="add-intro">
+      <p class="section-kicker">GROW THE INDEX</p>
+      <h2 id="add-title">Found something<br>worth sharing?</h2>
+      <p>Add a page and it becomes searchable for everyone using this local index.</p>
+    </div>
+    <%= form_with model: @document, class: "add-form" do |form| %>
+      <% if @document.errors.any? %>
+        <div class="form-errors" role="alert">
+          <strong>Couldn’t add this page.</strong>
+          <ul><% @document.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+        </div>
+      <% end %>
+      <div class="form-row">
+        <div class="field">
+          <%= form.label :title, "Page title" %>
+          <%= form.text_field :title, placeholder: "A clear, descriptive title", required: true %>
+        </div>
+        <div class="field">
+          <%= form.label :url, "Page URL" %>
+          <%= form.url_field :url, placeholder: "https://example.com/page", required: true %>
+        </div>
+      </div>
+      <div class="field">
+        <%= form.label :content, "What’s it about?" %>
+        <%= form.text_area :content, rows: 3, placeholder: "Paste a short description or the text you want to make searchable.", required: true %>
+      </div>
+      <div class="form-footer">
+        <span>Pages are stored on this app, not crawled from the web.</span>
+        <%= form.submit "Add to index", class: "add-button" %>
+      </div>
+    <% end %>
+  </section>
+
+  <footer class="footer">
+    <span>FIELDNOTES <span class="footer-divider">/</span> A PERSONAL-SCALE WEB INDEX</span>
+    <span>Ranked in your browser with TF–IDF</span>
+  </footer>
+</main>
