@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f4">
+    <title>Fieldnotes — Web Search</title>
+    <link rel="stylesheet" href="./assets/application.css">
+    <script type="module" src="./assets/app.js"></script>
+  </head>
+  <body>
+    <main class="page-shell" data-api-base-url="__RAILS_API_URL__">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Fieldnotes home">
+          <span class="brand-mark" aria-hidden="true">f.</span>
+          <span>fieldnotes<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-meta"><span class="status-dot"></span> A small, open web index</div>
+      </header>
+
+      <p class="flash-notice" data-search-target="notice" role="status" hidden></p>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> WEB INFORMATION RETRIEVAL</div>
+        <h1 id="page-title">Find the signal<br>in the <em>web.</em></h1>
+        <p class="hero-copy">A focused search across thoughtful pages. No noise, just useful things worth finding.</p>
+
+        <form class="search-form" role="search" data-search-target="searchForm">
+          <label class="sr-only" for="site-search">Search indexed pages</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="site-search" type="search" placeholder="Try “urban gardens” or “design systems”" autocomplete="off" data-search-target="input">
+          <button class="search-submit" type="submit" aria-label="Search"><span aria-hidden="true">↵</span></button>
+        </form>
+
+        <div class="suggestions" aria-label="Suggested searches">
+          <span>TRY</span>
+          <button type="button" data-query="climate">climate</button>
+          <button type="button" data-query="design">design</button>
+          <button type="button" data-query="open source">open source</button>
+        </div>
+      </section>
+
+      <section class="results-section" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="section-kicker">THE INDEX</p>
+            <h2 data-search-target="heading">A few good places to start</h2>
+          </div>
+          <span class="result-count" data-search-target="count"><span class="count-dot"></span> Connecting to the index…</span>
+        </div>
+        <div class="results-grid" data-search-target="results">
+          <div class="loading-card">Gathering pages from the index<span class="loading-dots">...</span></div>
+        </div>
+        <p class="empty-state" data-search-target="empty" hidden>No pages matched that search. Try another phrase or add a page to the index.</p>
+      </section>
+
+      <section class="add-section" aria-labelledby="add-title">
+        <div class="add-intro">
+          <p class="section-kicker">GROW THE INDEX</p>
+          <h2 id="add-title">Found something<br>worth sharing?</h2>
+          <p>Add a page and it becomes searchable for everyone using this index.</p>
+        </div>
+        <form class="add-form" data-search-target="addForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="document-title">Page title</label>
+              <input id="document-title" name="title" placeholder="A clear, descriptive title" required>
+            </div>
+            <div class="field">
+              <label for="document-url">Page URL</label>
+              <input id="document-url" name="url" type="url" placeholder="https://example.com/page" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="document-content">What’s it about?</label>
+            <textarea id="document-content" name="content" rows="3" placeholder="Paste a short description or the text you want to make searchable." required></textarea>
+          </div>
+          <div class="form-footer">
+            <span>Pages are stored by the Rails service, not crawled from the web.</span>
+            <button type="submit" class="add-button" data-search-target="addButton">Add to index</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <span>FIELDNOTES <span class="footer-divider">/</span> A PERSONAL-SCALE WEB INDEX</span>
+        <span>Ranked in your browser with TF–IDF</span>
+      </footer>
+    </main>
+  </body>
+</html>

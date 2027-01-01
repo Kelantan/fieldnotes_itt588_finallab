@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fieldnotes-api
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: ./bin/rails server -b 0.0.0.0
+    healthCheckPath: /up
+    disk:
+      name: fieldnotes-storage
+      mountPath: /rails/storage
+      sizeGB: 1
+    envVars:
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        value: https://kelantan.github.io
+      - key: SOLID_QUEUE_IN_PUMA
+        value: "true"

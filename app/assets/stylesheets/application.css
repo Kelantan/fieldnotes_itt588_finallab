@@ -70,6 +70,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .loading-card { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
 .loading-dots { color: var(--green); }
 .empty-state { margin: 14px 0 0; padding: 25px; border: 1px dashed #d8e1d9; border-radius: 7px; color: var(--muted); text-align: center; font-size: 13px; }
+.empty-state[hidden], .flash-notice[hidden] { display: none; }
 
 .add-section { display: grid; grid-template-columns: .8fr 1.5fr; gap: 65px; padding: 48px 0 55px; border-top: 1px solid var(--line); }
 .add-intro h2 { font-size: 32px; line-height: 1.08; }

@@ -1,8 +1,18 @@
 #!/bin/bash -e
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+run_rails_server=false
+previous_argument=
+for argument in "$@"; do
+  if [ "$previous_argument" == "./bin/rails" ] && [ "$argument" == "server" ]; then
+    run_rails_server=true
+    break
+  fi
+  previous_argument="$argument"
+done
+
+if [ "$run_rails_server" == "true" ]; then
   ./bin/rails db:prepare
+  ./bin/rails db:seed
 fi
 
 exec "${@}"

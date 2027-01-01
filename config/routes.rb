@@ -11,4 +11,7 @@ Rails.application.routes.draw do
 
   root "search#index"
   resources :documents, only: %i[index create]
+  namespace :api, defaults: { format: :json } do
+    resources :documents, only: %i[index create]
+  end
 end

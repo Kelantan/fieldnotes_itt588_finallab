@@ -1,0 +1,63 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - app/assets/stylesheets/application.css
+      - app/javascript/search_index.js
+      - docs/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: vars.RAILS_API_URL != ''
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site
+        env:
+          RAILS_API_URL: ${{ vars.RAILS_API_URL }}
+        run: |
+          mkdir -p _site/assets
+          cp docs/index.html _site/index.html
+          cp docs/assets/app.js _site/assets/app.js
+          cp app/javascript/search_index.js _site/assets/search_index.js
+          cp app/assets/stylesheets/application.css _site/assets/application.css
+          ruby -ruri -e '
+            api_url = ENV.fetch("RAILS_API_URL")
+            uri = URI.parse(api_url)
+            abort "Set the RAILS_API_URL repository variable to the Render HTTPS service URL." unless uri.is_a?(URI::HTTPS) && uri.host
+            path = "_site/index.html"
+            original = File.read(path)
+            source = original.sub("__RAILS_API_URL__", uri.to_s.delete_suffix("/"))
+            abort "API URL placeholder was not found in the Pages HTML." if source == original
+            File.write(path, source)
+          '
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
